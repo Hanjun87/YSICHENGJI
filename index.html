@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS on Computer e-TRF — CHEN JIAYI</title>
+    <style>
+        :root {
+            --ielts-red: #E31B23;
+            --ielts-dark: #1A1A1A;
+            --border-color: #777777;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #525659;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            color: var(--ielts-dark);
+        }
+
+        /* A4 e-TRF container */
+        .trf-container {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            box-sizing: border-box;
+            padding: 15mm;
+            position: relative;
+        }
+
+        /* Partner header — SVG logos for authentic look */
+        .partner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9px;
+            color: #444;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+            font-weight: bold;
+        }
+
+        /* Header main area */
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 28px;
+        }
+
+        .logo-container {
+            width: 140px;
+            height: auto;
+        }
+
+        .etrf-badge-zone {
+            text-align: right;
+        }
+        .etrf-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--ielts-red);
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .etrf-sub {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            margin: 2px 0;
+        }
+        .candidate-copy-tag {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 2px 8px;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Section headers */
+        .section-header {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: #F0F0F0;
+            padding: 4px 10px;
+            margin: 20px 0 10px 0;
+            border-left: 4px solid var(--ielts-red);
+        }
+
+        /* Info grids */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        .info-group { margin-bottom: 12px; }
+        .info-label {
+            font-size: 9px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+        .info-value {
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: 1px solid #aaa;
+            padding-bottom: 2px;
+            min-height: 18px;
+        }
+
+        /* Candidate details + photo */
+        .candidate-details-wrapper {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .details-left { flex: 1; }
+
+        .photo-box {
+            width: 32mm;
+            height: 40mm;
+            border: 1px solid #aaa;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Scores table */
+        .scores-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .scores-table th {
+            background-color: var(--ielts-dark);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 8px;
+            text-transform: uppercase;
+        }
+        .scores-table td {
+            border: 1px solid #aaa;
+            padding: 15px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 16px;
+            background: #fdfdfd;
+        }
+        .scores-table td.overall-box {
+            color: var(--ielts-red);
+            font-size: 22px;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            font-size: 10px;
+            color: #555;
+            line-height: 1.5;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        /* Verification zone */
+        .verification-zone {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 2px solid #000;
+            padding-top: 15px;
+            gap: 30px;
+        }
+
+        .verification-details {
+            font-size: 11px;
+            line-height: 1.5;
+            flex: 1.2;
+        }
+        .url-box {
+            font-family: monospace;
+            font-size: 11px;
+            color: #0066cc;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+
+        .crypto-security {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .qr-image-wrapper {
+            width: 85px;
+            height: 85px;
+            border: 1px solid #aaa;
+            padding: 3px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+        .qr-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .trf-number-container {
+            text-align: right;
+        }
+        .trf-label {
+            font-size: 10px;
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .trf-no-display {
+            background: #F3F4F6;
+            border: 1px solid #aaa;
+            padding: 6px 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        .footer-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 8px;
+            color: #888;
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+            margin-top: 50px;
+        }
+
+        @media print {
+            body { background-color: #ffffff; padding: 0; }
+            .trf-container { box-shadow: none; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="trf-container">
+
+    <!-- Partner header with SVG logos -->
+    <div class="partner-header">
+        <svg width="110" height="15" viewBox="0 0 110 15">
+            <text x="0" y="12" font-family="Helvetica, Arial" font-size="9" font-weight="900" fill="#4B5563" letter-spacing="0.3">BRITISH COUNCIL</text>
+        </svg>
+        <svg width="120" height="15" viewBox="0 0 120 15">
+            <text x="0" y="12" font-family="Helvetica, Arial" font-size="10" font-weight="bold" fill="#4B5563">idp <tspan font-weight="normal" font-size="8">| IELTS AUSTRALIA</tspan></text>
+        </svg>
+        <svg width="210" height="15" viewBox="0 0 210 15">
+            <text x="210" y="11" font-family="Helvetica, Arial" font-size="7.5" font-weight="bold" fill="#4B5563" text-anchor="end">CAMBRIDGE UNIVERSITY PRESS &amp; ASSESSMENT</text>
+        </svg>
+    </div>
+
+    <!-- Header: Logo + e-TRF badge -->
+    <div class="header-main">
+        <div class="logo-container">
+            <svg viewBox="0 0 135 40" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <text x="0" y="32" font-family="Helvetica, Arial Black, sans-serif" font-size="36" fill="#1A1A1A" font-weight="900">IELTS</text>
+                <circle cx="129" cy="6" r="2.5" stroke="#E31B23" stroke-width="0.6" fill="none"/>
+                <text x="129" y="7.8" font-family="Helvetica, Arial" font-size="2" font-weight="bold" fill="#E31B23" text-anchor="middle">R</text>
+            </svg>
+        </div>
+        <div class="etrf-badge-zone">
+            <h1 class="etrf-title">IELTS on Computer</h1>
+            <p class="etrf-sub">Electronic Test Report Form (e-TRF)</p>
+            <span class="candidate-copy-tag">Candidate Copy</span>
+        </div>
+    </div>
+
+    <!-- Centre / Date / Candidate Number -->
+    <div class="grid-3">
+        <div class="info-group">
+            <div class="info-label">Centre Number</div>
+            <div class="info-value">TEHRIGHTPLACE</div>
+        </div>
+        <div class="info-group">
+            <div class="info-label">Date</div>
+            <div class="info-value">THERIGHTDAY</div>
+        </div>
+        <div class="info-group">
+            <div class="info-label">Candidate Number</div>
+            <div class="info-value">LUCKYNUMBER</div>
+        </div>
+    </div>
+
+    <!-- Candidate Details -->
+    <div class="section-header">Candidate Details</div>
+
+    <div class="candidate-details-wrapper">
+        <div class="details-left">
+            <div class="grid-2">
+                <div class="info-group">
+                    <div class="info-label">Family Name</div>
+                    <div class="info-value">CHEN</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">First Name</div>
+                    <div class="info-value">JIAYI</div>
+                </div>
+            </div>
+
+            <div class="info-group">
+                <div class="info-label">Candidate ID</div>
+                <div class="info-value">sheep9ovo</div>
+            </div>
+
+            <div class="grid-4">
+                <div class="info-group">
+                    <div class="info-label">Date of Birth</div>
+                    <div class="info-value">02/07/2006</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">Sex (M/F)</div>
+                    <div class="info-value">F</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">Scheme Code</div>
+                    <div class="info-value">Private Candidate</div>
+                </div>
+                <div class="info-group">
+                    <div class="info-label">Country of Origin</div>
+                    <div class="info-value">China</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="photo-box">
+            <img src="TX.png" alt="Candidate Digital Photo">
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="info-group">
+            <div class="info-label">Country of Nationality</div>
+            <div class="info-value">CHINA</div>
+        </div>
+        <div class="info-group">
+            <div class="info-label">First Language</div>
+            <div class="info-value">CHINESE</div>
+        </div>
+    </div>
+
+    <!-- Test Results -->
+    <div class="section-header" style="margin-top: 22px;">Test Results</div>
+
+    <table class="scores-table">
+        <thead>
+            <tr>
+                <th>Listening</th>
+                <th>Reading</th>
+                <th>Writing</th>
+                <th>Speaking</th>
+                <th>Overall Band Score</th>
+                <th>CEFR Level</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>8.0</td>
+                <td>8.5</td>
+                <td>8.0</td>
+                <td>7.5</td>
+                <td class="overall-box">8.0</td>
+                <td>C1</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+        The validity of this IELTS Test Report Form can be verified online by recognising organisations at http://ielts.ucles.org.uk. The British Council, IDP: IELTS Australia and Cambridge University Press &amp; Assessment accept no responsibility for the accuracy of information provided on this form where it has not been verified. It is recommended that the candidate's language ability as indicated in this form be re-assessed after two years from the date of the test.
+    </div>
+
+    <!-- Verification zone -->
+    <div class="verification-zone">
+        <div class="verification-details">
+            <span class="info-label" style="font-weight: bold; color: var(--ielts-dark);">Online Verification Mechanism</span>
+            <p style="margin: 6px 0 12px 0; color: #555; font-size: 10px; text-align: justify;">
+                This is a secure electronic Test Report Form (e-TRF). Recognising organisations can instantly verify the authenticity of this candidate's results online by scanning the QR code or visiting the global verification service repository below.
+            </p>
+            <div class="info-label">Global Verification URL</div>
+            <div class="url-box">https://ielts.ucles.org.uk/ielts-trf/verify.do?id=THERIGHTDAY-LUCKYNUMBER</div>
+        </div>
+
+        <div class="crypto-security">
+            <div>
+                <div class="info-label" style="text-align: center; margin-bottom: 4px;">Scan to Verify</div>
+                <div class="qr-image-wrapper">
+                    <img src="CJ.png" alt="Verification QR Code">
+                </div>
+            </div>
+
+            <div class="trf-number-container">
+                <div class="trf-label">Test Report Form Number</div>
+                <div class="trf-no-display">THERIGHTDAY-LUCKYNUMBER</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-text">
+        <div>The IELTS partners value your privacy and are committed to protecting your personal data. e-TRFs do not require physical stamps or signatures.</div>
+        <div>Page 1 of 1</div>
+    </div>
+
+</div>
+
+</body>
+</html>
